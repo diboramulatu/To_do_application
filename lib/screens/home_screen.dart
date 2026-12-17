@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../providers/task_provider.dart';
+import '../widgets/empty_state.dart';
+import '../widgets/task_title.dart';
+import '../widgets/task_form.dart';
+
+class HomeScreen extends ConsumerWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tasks = ref.watch(taskProvider);
+    final actions = ref.read(taskProvider.notifier);
+    final isDark = ref.watch(darkModeProvider);
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('To Do'),
+        centerTitle: false,
+        actions: [IconButton(
+          tooltip: 'Change theme',
+          onPressed: () => ref.read(darkModeProvider.notifier).state = !isDark,
+          icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
+        )],
+      ),
+      body: tasks.isEmpty ? const EmptyState() : ListView.builder(
+        padding: const EdgeInsets.only(bottom: 88),
+        itemCount: tasks.length,
+        itemBuilder: (context, index) {
+          final task = tasks[index];
+          return TaskTile(
+            key: ValueKey(task.id), task: task,
+            onOpen: () => context.push('/task/${task.id}'),
+            onToggle: () => actions.toggle(task),
+            onDelete: () {
+              final position = ref.read(taskProvider).indexWhere((item) => item.id == task.id);
+              if (position < 0) return;
+              actions.delete(task);
+              ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(SnackBar(content: Text('${task.title} deleted'),
+                  action: SnackBarAction(label: 'Undo', onPressed: () => actions.restore(task, position))));
+            },
+          );
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        tooltip: 'Add task',
+        onPressed: () => showDialog<void>(context: context, builder: (context) =>
+          TaskForm(onSave: actions.add)),
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}
