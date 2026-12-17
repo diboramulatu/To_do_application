@@ -1,5 +1,3 @@
-// MODEL: immutable class (final fields, const constructor).
-// To "change" a task we create a copy with copyWith.
 class Task {
   const Task({
     required this.id,
