@@ -64,7 +64,9 @@ class HomeScreen extends ConsumerWidget {
                       ..hideCurrentSnackBar()
                       ..showSnackBar(
                         SnackBar(
-                          content: Text('${task.title} deleted'),
+                          persist: false,
+                          duration: const Duration(seconds: 5),
+                          content: const Text('Task deleted'),
                           action: SnackBarAction(
                             label: 'Undo',
                             onPressed: () => actions.restore(task, position),
