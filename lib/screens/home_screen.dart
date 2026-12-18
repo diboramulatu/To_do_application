@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../providers/task_provider.dart';
 import '../widgets/empty_state.dart';
-import '../widgets/task_title.dart';
+import '../widgets/task_tile.dart';
 import '../widgets/task_form.dart';
 
 class HomeScreen extends ConsumerWidget {
