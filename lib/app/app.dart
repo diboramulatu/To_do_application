@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/tasks/presentation/task_provider.dart';
 import 'router.dart';
+import 'theme.dart';
 
 class TodoApp extends ConsumerWidget {
   const TodoApp({super.key});
@@ -14,12 +15,8 @@ class TodoApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       routerConfig: router,
       themeMode: ref.watch(darkModeProvider) ? ThemeMode.dark : ThemeMode.light,
-      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
-      darkTheme: ThemeData(
-        colorSchemeSeed: Colors.indigo,
-        brightness: Brightness.dark,
-        useMaterial3: true,
-      ),
+      theme: lightTheme,
+      darkTheme: darkTheme,
     );
   }
 }
