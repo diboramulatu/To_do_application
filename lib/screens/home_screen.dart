@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../providers/task_provider.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/task_tile.dart';
-import '../widgets/task_form.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -66,10 +65,7 @@ class HomeScreen extends ConsumerWidget {
             ),
       floatingActionButton: FloatingActionButton(
         tooltip: 'Add task',
-        onPressed: () => showDialog<void>(
-          context: context,
-          builder: (context) => TaskForm(onSave: actions.add),
-        ),
+        onPressed: () => context.push('/add'),
         child: const Icon(Icons.add),
       ),
     );
