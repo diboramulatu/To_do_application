@@ -19,6 +19,7 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
   late final TextEditingController title;
   late final TextEditingController description;
   Task? task;
+  DateTime? dueDate;
 
   @override
   void initState() {
@@ -31,6 +32,7 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
     }
     title = TextEditingController(text: task?.title ?? '');
     description = TextEditingController(text: task?.description ?? '');
+    dueDate = task?.dueDate;
   }
 
   @override
@@ -40,13 +42,23 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
     super.dispose();
   }
 
+  Future<void> pickDate() async {
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: dueDate ?? DateTime.now(),
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2100),
+    );
+    if (picked != null) setState(() => dueDate = picked);
+  }
+
   void save() {
     if (!formKey.currentState!.validate()) return;
     final notifier = ref.read(taskProvider.notifier);
     if (task == null) {
-      notifier.add(title.text.trim(), description.text.trim());
+      notifier.add(title.text.trim(), description.text.trim(), dueDate);
     } else {
-      notifier.edit(task!, title.text.trim(), description.text.trim());
+      notifier.edit(task!, title.text.trim(), description.text.trim(), dueDate);
     }
     context.pop();
   }
@@ -88,6 +100,29 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
                   labelText: 'Description (optional)',
                   alignLabelWithHint: true,
                   border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 16),
+              InkWell(
+                onTap: pickDate,
+                child: InputDecorator(
+                  decoration: InputDecoration(
+                    labelText: 'Due date (optional)',
+                    border: const OutlineInputBorder(),
+                    suffixIcon: dueDate == null
+                        ? const Icon(Icons.calendar_today)
+                        : IconButton(
+                            icon: const Icon(Icons.clear),
+                            tooltip: 'Remove due date',
+                            onPressed: () => setState(() => dueDate = null),
+                          ),
+                  ),
+                  child: Text(
+                    dueDate == null
+                        ? 'No due date'
+                        : MaterialLocalizations.of(context)
+                              .formatMediumDate(dueDate!),
+                  ),
                 ),
               ),
               const SizedBox(height: 24),

@@ -49,6 +49,18 @@ class TaskDetailsScreen extends ConsumerWidget {
               ),
             ),
           ),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.event),
+              title: const Text('Due date'),
+              subtitle: Text(
+                task.dueDate == null
+                    ? 'No due date'
+                    : MaterialLocalizations.of(context)
+                          .formatFullDate(task.dueDate!),
+              ),
+            ),
+          ),
           const SizedBox(height: 16),
           Row(
             children: [

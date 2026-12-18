@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../models/task.dart';
 
 final taskProvider = NotifierProvider<TaskList, List<Task>>(TaskList.new);
@@ -10,13 +11,23 @@ class TaskList extends Notifier<List<Task>> {
   @override
   List<Task> build() => [];
 
-  void add(String title, String description) {
-    state = [Task(id: nextId++, title: title, description: description), ...state];
+  void add(String title, String description, DateTime? dueDate) {
+    state = [
+      Task(
+        id: nextId++,
+        title: title,
+        description: description,
+        dueDate: dueDate,
+      ),
+      ...state,
+    ];
   }
 
   void toggle(Task task) {
-    state = [for (final item in state)
-      if (item.id == task.id) item.copyWith(isDone: !item.isDone) else item];
+    state = [
+      for (final item in state)
+        if (item.id == task.id) item.copyWith(isDone: !item.isDone) else item,
+    ];
   }
 
   void delete(Task task) {
@@ -30,10 +41,19 @@ class TaskList extends Notifier<List<Task>> {
     state = tasks;
   }
 
-  void edit(Task task, String title, String description) {
-    state = [for (final item in state)
-      if (item.id == task.id)
-        Task(id: item.id, title: title, description: description, isDone: item.isDone)
-      else item];
+  void edit(Task task, String title, String description, DateTime? dueDate) {
+    state = [
+      for (final item in state)
+        if (item.id == task.id)
+          Task(
+            id: item.id,
+            title: title,
+            description: description,
+            dueDate: dueDate,
+            isDone: item.isDone,
+          )
+        else
+          item,
+    ];
   }
 }
