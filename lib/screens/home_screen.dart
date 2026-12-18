@@ -14,6 +14,8 @@ class HomeScreen extends ConsumerWidget {
     final tasks = ref.watch(taskProvider);
     final actions = ref.read(taskProvider.notifier);
     final isDark = ref.watch(darkModeProvider);
+    final doneCount = tasks.where((task) => task.isDone).length;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -29,6 +31,16 @@ class HomeScreen extends ConsumerWidget {
             icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
           ),
         ],
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(28),
+          child: Padding(
+            padding: const EdgeInsets.only(left: 16, bottom: 8),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text('$doneCount of ${tasks.length} completed'),
+            ),
+          ),
+        ),
       ),
       body: tasks.isEmpty
           ? const EmptyState()
