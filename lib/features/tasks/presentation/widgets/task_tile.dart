@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../models/task.dart';
+import '../../domain/task.dart';
 
 // TASK TILE: StatelessWidget. Output depends only on its arguments.
 class TaskTile extends StatelessWidget {

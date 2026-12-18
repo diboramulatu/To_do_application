@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../models/task.dart';
-import '../providers/task_provider.dart';
+import '../domain/task.dart';
+import 'task_provider.dart';
 
 // Full-page form. No taskId = new task. With taskId = edit that task.
 class TaskFormScreen extends ConsumerStatefulWidget {
@@ -49,7 +49,11 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
       firstDate: DateTime(2020),
       lastDate: DateTime(2100),
     );
-    if (picked != null) setState(() => dueDate = picked);
+    if (!mounted) return;
+
+    if (picked != null) {
+      setState(() => dueDate = picked);
+    }
   }
 
   void save() {

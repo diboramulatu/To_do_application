@@ -2,10 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'providers/task_provider.dart';
-import 'screens/home_screen.dart';
-import 'screens/task_details_screen.dart';
-import 'screens/task_form_screen.dart';
+import '../features/tasks/presentation/task_provider.dart';
+import '../features/tasks/presentation/home_screen.dart';
+import '../features/tasks/presentation/task_details_screen.dart';
+import '../features/tasks/presentation/task_form_screen.dart';
 
 final router = GoRouter(
   routes: [

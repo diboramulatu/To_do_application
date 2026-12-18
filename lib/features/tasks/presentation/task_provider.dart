@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../models/task.dart';
+import '../domain/task.dart';
 
 final taskProvider = NotifierProvider<TaskList, List<Task>>(TaskList.new);
 final darkModeProvider = StateProvider<bool>((ref) => false);
